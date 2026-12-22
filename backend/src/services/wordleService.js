@@ -49,19 +49,28 @@ export function handleWordGame({ word, row, modus, id }) {
 }
 
 function compareStrings(str1, str2) {
+    if (typeof str1 !== 'string' || typeof str2 !== 'string') {
+        throw new Error('INVALID_WORD_INPUT');
+    }
+
+    if (str2.length > str1.length) {
+        throw new Error('INVALID_WORD_LENGTH');
+    }
+
     const result = [];
     const freq = {};
+    const guessLength = str2.length;
 
     for (let c of str1) freq[c] = (freq[c] || 0) + 1;
 
-    for (let i = 0; i < str2.length; i++) {
+    for (let i = 0; i < guessLength; i++) {
         if (str2[i] === str1[i]) {
             result[i] = `${str2[i]} = #a5d6a7`;
             freq[str2[i]]--;
         }
     }
 
-    for (let i = 0; i < str2.length; i++) {
+    for (let i = 0; i < guessLength; i++) {
         if (!result[i]) {
             if (freq[str2[i]] > 0) {
                 result[i] = `${str2[i]} = #ffcc80`;
